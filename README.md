@@ -1,7 +1,31 @@
-
 # ATOSS.GPT
 
-An AI-powered chatbot for ATOSS Workforce Management documentation using RAG (Retrieval-Augmented Generation).
+AI assistant that helps hospital staff use the ATOSS workforce management system. Employees and roster planners ask questions in plain language ("How do I request vacation?") and get step-by-step answers from the official guides, with the source document shown.
+
+Built in a TUM practical course in cooperation with the TUM Klinikum. Runs fully on-premise with a local open-source LLM, so no data leaves the hospital.
+
+<p align="center">
+  <img src="./doc/demo.gif" alt="ATOSS.GPT demo: document ingestion and chat" width="800" />
+</p>
+
+<sub>Demo uses a fictional FAQ document, not real hospital data.</sub>
+
+## Highlights
+- **RAG pipeline:** answers are grounded in the uploaded guides and cite their source
+- **Document ingestion:** upload PDFs, clean them up in an editor, choose a chunking strategy (per page, fixed size or semantic) and preview embeddings before ingesting
+- **Local LLM:** Qwen via Ollama, with GPU support or Apple Silicon acceleration
+- **Streaming chat** with conversation history, search and Markdown answers
+- **Admin analytics:** query volume, top keywords and question categories
+- **Microservices:** separate services for authentication, users, conversations, ingestion and the LLM server
+
+## Tech stack
+| Part | Technologies |
+|---|---|
+| Frontend | React, Vite |
+| Backend | Node.js/Express microservices, Python/FastAPI LLM server |
+| AI | Ollama (Qwen), embeddings, retrieval-augmented generation |
+| Data | MongoDB |
+| Deployment | Docker Compose (CPU, NVIDIA GPU and macOS profiles) |
 
 ## Architecture
 
